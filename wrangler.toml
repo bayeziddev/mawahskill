@@ -1,0 +1,7 @@
+name = "mawahbd"
+main = "worker/index.js"
+compatibility_date = "2025-12-01"
+workers_dev = true
+
+# ORIGIN_URL is injected by GitHub Actions from the ORIGIN_URL repository secret.
+# It must point to the PHP/Laravel hosting that runs this application.
