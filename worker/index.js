@@ -83,6 +83,12 @@ function copyResponseHeaders(response, origin, publicUrl) {
 
 export default {
   async fetch(request, env) {
+    const publicUrl = new URL(request.url);
+    if (request.method === 'GET' && /^\/admin\/?$/.test(publicUrl.pathname)) {
+      publicUrl.pathname = '/admin/login';
+      return Response.redirect(publicUrl.toString(), 302);
+    }
+
     let origin;
     try {
       origin = requiredOrigin(env);
@@ -90,7 +96,6 @@ export default {
       return new Response(error.message, { status: 500 });
     }
 
-    const publicUrl = new URL(request.url);
     const upstream = await fetch(originRequest(request, origin));
     const headers = copyResponseHeaders(upstream, origin, publicUrl);
 
